@@ -1,0 +1,37 @@
+FormKey: 000000:SimpleFastStart.esp
+EditorID: SimpleFastStart
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SimpleFastStart
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MQ101
+      Object: 01ED86:Fallout4.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MQ101PlayerComments
+      Object: 0F03D6:Fallout4.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MQ101Radio
+      Object: 0BA4F3:Fallout4.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MQ101SanctuaryHills
+      Object: 0C3309:Fallout4.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MQ101TVStation
+      Object: 0BA4F2:Fallout4.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MQ101Vault111
+      Object: 0D34DC:Fallout4.esm
+  Versioning:
+  - Break0
+  ExtraBindDataVersion: 0
+  Script:
+    Name: ''
+Data:
+  Flags:
+  - StartGameEnabled
+  - StartsEnabled
+  - RunOnce
+  Unused: 208
+UnusedConditions: []
+Aliases: []

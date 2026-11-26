@@ -1,0 +1,56 @@
+ScriptName SimpleFastStart extends Quest
+
+Quest Property MQ101 auto const
+Quest Property MQ101PlayerComments auto const
+Quest Property MQ101Radio auto const
+Quest Property MQ101SanctuaryHills auto const
+Quest Property MQ101TVStation auto const
+Quest Property MQ101Vault111 auto const
+
+; Stage 30 is when Player first walks into kitchen and is greeted by Codsworth.
+int Property FastStartMQ101Stage = 30 AutoReadOnly
+
+Event OnQuestInit()
+	; Stop if not a new game.
+	if (MQ101.IsCompleted() || MQ101.GetStage() >= FastStartMQ101Stage)
+		Stop()
+		return
+	endif
+
+	RegisterForRemoteEvent(MQ101, "OnStageSet")
+EndEvent
+
+Event Quest.OnStageSet(Quest akSender, int auiStageID, int auiItemID)
+	if (auiStageID >= FastStartMQ101Stage)
+		UnregisterForRemoteEvent(MQ101, "OnStageSet")
+		RunFastStart()
+	endif
+EndEvent
+
+Function RunFastStart()
+	RegisterForMenuOpenCloseEvent("SPECIALMenu")
+	Game.ShowSPECIALMenu()
+EndFunction
+
+Event OnMenuOpenCloseEvent(String asMenuName, Bool abOpening)
+	if (!abOpening)
+		UnregisterForMenuOpenCloseEvent("SPECIALMenu")
+		CompletePreWarSequence()
+	endif
+EndEvent
+
+Function CompletePreWarSequence()
+	Game.FadeOutGame(true, true, 0.0, 1.0, true)
+	; Stage 900 is when Player is teleported into post-war cryopod.
+	MQ101.SetStage(900)
+	CompleteMiscPreWarQuests()
+EndFunction
+
+Function CompleteMiscPreWarQuests()
+	MQ101PlayerComments.SetStage(1000)
+	MQ101Radio.SetStage(100)
+	MQ101SanctuaryHills.SetStage(1000)
+	; Setting MQ101TVStation stage to 200 causes Player to get stuck in cryopod.
+	MQ101TVStation.Stop()
+	MQ101Vault111.SetStage(1000)
+EndFunction
