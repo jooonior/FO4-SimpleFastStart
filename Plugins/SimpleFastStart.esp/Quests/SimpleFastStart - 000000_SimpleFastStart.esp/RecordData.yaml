@@ -22,6 +22,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: MQ101Vault111
       Object: 0D34DC:Fallout4.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkipPrompt
+      Object: 000001:SimpleFastStart.esp
   Versioning:
   - Break0
   ExtraBindDataVersion: 0

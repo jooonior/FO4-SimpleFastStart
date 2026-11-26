@@ -1,0 +1,14 @@
+FormKey: 000001:SimpleFastStart.esp
+EditorID: SimpleFastStart_SkipPrompt
+Description:
+  TargetLanguage: English
+  Value: Skip intro sequence?
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Yes
+- Text:
+    TargetLanguage: English
+    Value: No

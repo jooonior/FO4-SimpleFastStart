@@ -7,6 +7,10 @@ Quest Property MQ101SanctuaryHills auto const
 Quest Property MQ101TVStation auto const
 Quest Property MQ101Vault111 auto const
 
+Message Property SkipPrompt auto const
+int Property SkipPrompt_YES = 0 AutoReadOnly
+int Property SkipPrompt_NO = 1 AutoReadOnly
+
 ; Stage 30 is when Player first walks into kitchen and is greeted by Codsworth.
 int Property FastStartMQ101Stage = 30 AutoReadOnly
 
@@ -23,7 +27,9 @@ EndEvent
 Event Quest.OnStageSet(Quest akSender, int auiStageID, int auiItemID)
 	if (auiStageID >= FastStartMQ101Stage)
 		UnregisterForRemoteEvent(MQ101, "OnStageSet")
-		RunFastStart()
+		if (SkipPrompt.Show() == SkipPrompt_YES)
+			RunFastStart()
+		endif
 	endif
 EndEvent
 
