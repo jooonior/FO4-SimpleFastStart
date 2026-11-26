@@ -1,0 +1,9 @@
+# Built files
+*.esp
+*.pex
+
+# Don't ignore .esp directories
+!**/*.esp/
+
+# MO2 metadata
+/meta.ini
