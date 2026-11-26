@@ -21,7 +21,13 @@ Event OnQuestInit()
 		return
 	endif
 
+	RegisterForRemoteEvent(MQ101, "OnQuestShutdown")
 	RegisterForRemoteEvent(MQ101, "OnStageSet")
+EndEvent
+
+Event Quest.OnQuestShutdown(Quest akSender)
+	; Stop when MQ101 shuts down.
+	Stop()
 EndEvent
 
 Event Quest.OnStageSet(Quest akSender, int auiStageID, int auiItemID)
