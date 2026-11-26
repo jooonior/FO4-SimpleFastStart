@@ -33,8 +33,13 @@ EndEvent
 Event Quest.OnStageSet(Quest akSender, int auiStageID, int auiItemID)
 	if (auiStageID >= FastStartMQ101Stage)
 		UnregisterForRemoteEvent(MQ101, "OnStageSet")
-		if (SkipPrompt.Show() == SkipPrompt_YES)
+		int response = SkipPrompt.Show()
+		if (response == SkipPrompt_YES)
 			RunFastStart()
+		elseif (response == SkipPrompt_NO)
+			Stop()
+		else
+			Debug.TraceAndBox("Invalid response " + response, 2)
 		endif
 	endif
 EndEvent
