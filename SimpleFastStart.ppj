@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<PapyrusProject
+	xmlns="PapyrusProject.xsd"
+	Flags="Institute_Papyrus_Flags.flg"
+	Output="Scripts"
+	Optimize="true"
+>
+	<Imports>
+		<Import>Scripts/Source/User</Import>
+		<Import>Scripts/Source/Base</Import>
+	</Imports>
+	<Scripts>
+		<Script>SimpleFastStart</Script>
+	</Scripts>
+</PapyrusProject>
