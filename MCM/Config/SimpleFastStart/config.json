@@ -1,0 +1,23 @@
+{
+	"modName": "SimpleFastStart",
+	"displayName": "Simple Fast Start",
+	"minMcmVersion": 2,
+	"pluginRequirements": ["SimpleFastStart.esp"],
+	"content": [
+		{
+			"id": "iFastStartChoice:Main",
+			"text": "Skip intro sequence?",
+			"type": "dropdown",
+			"help": "Answer here to skip the prompt asking this question.",
+			"valueOptions": {
+				"sourceType": "ModSettingInt",
+				"options": [
+					"[ASK]",
+					"Yes",
+					"No",
+					"Later"
+				]
+			}
+		}
+	]
+}

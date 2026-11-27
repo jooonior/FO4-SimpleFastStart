@@ -42,14 +42,11 @@ Event Quest.OnStageSet(Quest akSender, int auiStageID, int auiItemID)
 EndEvent
 
 Function AskFastStart()
-	; Set stage if CoffeeCup is missing to hide SkipPrompt button.
-	; Because I couldn't get message condition to run on quest alias.
-	ObjectReference CoffeeCupRef = CoffeeCup.GetRef()
-	if (CoffeeCupRef == None || CoffeeCupRef.IsDisabled())
-		SetStage(10)
+	int response = GetFastStartChoiceSetting()
+	if (response < 0)
+		response = GetFastStartChoicePrompt()
 	endif
 
-	int response = SkipPrompt.Show()
 	if (response == SkipPrompt_YES)
 		RunFastStart()
 	elseif (response == SkipPrompt_NO)
@@ -59,6 +56,30 @@ Function AskFastStart()
 	else
 		Debug.TraceAndBox("Invalid response " + response, 2)
 	endif
+EndFunction
+
+int Function GetFastStartChoiceSetting()
+	; Get setting if MCM is available but don't depend on it.
+	Var[] args = new Var[2]
+	args[0] = "SimpleFastStart"
+	args[1] = "iFastStartChoice:Main"
+	Var setting = Utility.CallGlobalFunction("MCM", "GetModSettingInt", args)
+	if (setting is int)
+		; Values are shifted by one because the first option is "ask".
+		return (setting as int) - 1
+	endif
+	return -1
+EndFunction
+
+int Function GetFastStartChoicePrompt()
+	; Set stage if CoffeeCup is missing to hide SkipPrompt button.
+	; Because I couldn't get message condition to run on quest alias.
+	ObjectReference CoffeeCupRef = CoffeeCup.GetRef()
+	if (CoffeeCupRef == None || CoffeeCupRef.IsDisabled())
+		SetStage(10)
+	endif
+
+	return SkipPrompt.Show()
 EndFunction
 
 Event ReferenceAlias.OnActivate(ReferenceAlias akSender, ObjectReference akActionRef)
