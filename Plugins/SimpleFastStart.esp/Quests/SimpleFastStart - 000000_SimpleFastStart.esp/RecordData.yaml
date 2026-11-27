@@ -5,6 +5,10 @@ VirtualMachineAdapter:
   - Name: SimpleFastStart
     Properties:
     - MutagenObjectType: ScriptObjectProperty
+      Name: CoffeeCup
+      Object: 000000:SimpleFastStart.esp
+      Alias: 1
+    - MutagenObjectType: ScriptObjectProperty
       Name: MQ101
       Object: 01ED86:Fallout4.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -37,4 +41,19 @@ Data:
   - RunOnce
   Unused: 208
 UnusedConditions: []
-Aliases: []
+Aliases:
+- MutagenObjectType: QuestLocationAlias
+  Name: PrewarSanctuaryHillsLocation
+  Flags:
+  - Optional
+  SpecificLocation: 0A7D39:Fallout4.esm
+- MutagenObjectType: QuestReferenceAlias
+  ID: 1
+  Name: Coffee Cup
+  Flags:
+  - Optional
+  - ClearNamesWhenRemoved
+  Location:
+    AliasID: 0
+    RefType: 1027B2:Fallout4.esm
+  DisplayName: 000002:SimpleFastStart.esp

@@ -1,0 +1,10 @@
+FormKey: 000002:SimpleFastStart.esp
+EditorID: SimpleFastStart_SkipActivatorName
+Description:
+  TargetLanguage: English
+  Value: ''
+Name:
+  TargetLanguage: English
+  Value: Skip Intro
+Flags:
+- MessageBox

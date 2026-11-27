@@ -12,3 +12,6 @@ MenuButtons:
 - Text:
     TargetLanguage: English
     Value: No
+- Text:
+    TargetLanguage: English
+    Value: Later - Let me have my coffee first
