@@ -1,20 +1,21 @@
 ScriptName SimpleFastStart extends Quest
 
-Quest Property MQ101 auto const
-Quest Property MQ101PlayerComments auto const
-Quest Property MQ101Radio auto const
-Quest Property MQ101SanctuaryHills auto const
-Quest Property MQ101TVStation auto const
-Quest Property MQ101Vault111 auto const
+Quest Property MQ101 auto const mandatory
+Quest Property MQ101PlayerComments auto const mandatory
+Quest Property MQ101Radio auto const mandatory
+Quest Property MQ101SanctuaryHills auto const mandatory
+Quest Property MQ101TVStation auto const mandatory
+Quest Property MQ101Vault111 auto const mandatory
 
-ReferenceAlias Property CoffeeCup auto const
-Message Property SkipPrompt auto const
-int Property SkipPrompt_YES = 0 AutoReadOnly
-int Property SkipPrompt_NO = 1 AutoReadOnly
-int Property SkipPrompt_LATER = 2 AutoReadOnly
+ReferenceAlias Property CoffeeCup auto const mandatory
+Message Property SkipPrompt auto const mandatory
+
+int SkipPrompt_YES = 0 const
+int SkipPrompt_NO = 1 const
+int SkipPrompt_LATER = 2 const
 
 ; Stage 30 is when Player first walks into kitchen and is greeted by Codsworth.
-int Property FastStartMQ101Stage = 30 AutoReadOnly
+int FastStartMQ101Stage = 30 const
 
 Event OnQuestInit()
 	; Stop if not a new game.
