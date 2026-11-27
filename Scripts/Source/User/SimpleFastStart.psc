@@ -36,6 +36,14 @@ EndEvent
 Event Quest.OnStageSet(Quest akSender, int auiStageID, int auiItemID)
 	if (auiStageID >= FastStartMQ101Stage)
 		UnregisterForRemoteEvent(MQ101, "OnStageSet")
+
+		; Set stage if CoffeeCup is missing to hide SkipPrompt button.
+		; Because I couldn't get message condition to run on quest alias.
+		ObjectReference CoffeeCupRef = CoffeeCup.GetRef()
+		if (CoffeeCupRef == None || CoffeeCupRef.IsDisabled())
+			SetStage(10)
+		endif
+
 		int response = SkipPrompt.Show()
 		if (response == SkipPrompt_YES)
 			RunFastStart()

@@ -15,3 +15,10 @@ MenuButtons:
 - Text:
     TargetLanguage: English
     Value: Later - Let me have my coffee first
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: FunctionConditionData
+      Function: GetStage
+      ParameterOneRecord: 000000:SimpleFastStart.esp
+      ParameterOneNumber: 16777216

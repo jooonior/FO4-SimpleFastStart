@@ -41,6 +41,10 @@ Data:
   - RunOnce
   Unused: 208
 UnusedConditions: []
+Stages:
+- Flags:
+  - RunOnStart
+- Index: 10
 Aliases:
 - MutagenObjectType: QuestLocationAlias
   Name: PrewarSanctuaryHillsLocation
