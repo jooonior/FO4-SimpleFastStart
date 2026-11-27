@@ -36,26 +36,30 @@ EndEvent
 Event Quest.OnStageSet(Quest akSender, int auiStageID, int auiItemID)
 	if (auiStageID >= FastStartMQ101Stage)
 		UnregisterForRemoteEvent(MQ101, "OnStageSet")
-
-		; Set stage if CoffeeCup is missing to hide SkipPrompt button.
-		; Because I couldn't get message condition to run on quest alias.
-		ObjectReference CoffeeCupRef = CoffeeCup.GetRef()
-		if (CoffeeCupRef == None || CoffeeCupRef.IsDisabled())
-			SetStage(10)
-		endif
-
-		int response = SkipPrompt.Show()
-		if (response == SkipPrompt_YES)
-			RunFastStart()
-		elseif (response == SkipPrompt_NO)
-			Stop()
-		elseif (response == SkipPrompt_LATER)
-			RegisterForRemoteEvent(CoffeeCup, "OnActivate")
-		else
-			Debug.TraceAndBox("Invalid response " + response, 2)
-		endif
+		; Don't block stage from finishing.
+		CallFunctionNoWait("AskFastStart", new Var[0])
 	endif
 EndEvent
+
+Function AskFastStart()
+	; Set stage if CoffeeCup is missing to hide SkipPrompt button.
+	; Because I couldn't get message condition to run on quest alias.
+	ObjectReference CoffeeCupRef = CoffeeCup.GetRef()
+	if (CoffeeCupRef == None || CoffeeCupRef.IsDisabled())
+		SetStage(10)
+	endif
+
+	int response = SkipPrompt.Show()
+	if (response == SkipPrompt_YES)
+		RunFastStart()
+	elseif (response == SkipPrompt_NO)
+		Stop()
+	elseif (response == SkipPrompt_LATER)
+		RegisterForRemoteEvent(CoffeeCup, "OnActivate")
+	else
+		Debug.TraceAndBox("Invalid response " + response, 2)
+	endif
+EndFunction
 
 Event ReferenceAlias.OnActivate(ReferenceAlias akSender, ObjectReference akActionRef)
 	RunFastStart()
