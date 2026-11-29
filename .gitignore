@@ -5,5 +5,8 @@
 # Don't ignore .esp directories
 !**/*.esp/
 
+# Release archives
+*.zip
+
 # MO2 metadata
 /meta.ini
