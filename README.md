@@ -10,17 +10,9 @@ and the game actually starts.
 ## Walkthrough
 
 <table>
-<thead>
-<tr>
-<th width="20000px">
-</th>
-<th width="10000px">
-</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td valign="top">
+<td width="20000px" valign="top">
 
 ### 1. Create your character
 
@@ -32,7 +24,7 @@ The opening mirror scene and character creation play out as usual.
 [Silent and Immediate Character Creation]: https://www.nexusmods.com/fallout4/mods/43147
 
 </td>
-<td><img src="docs/looksmenu.png"></td>
+<td width="10000px"><img src="docs/looksmenu.png"></td>
 </tr>
 <tr>
 <tr>
