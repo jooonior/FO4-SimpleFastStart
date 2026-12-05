@@ -1,1 +1,4 @@
 * text=auto
+
+# Expand version placeholders in FOMOD.
+/fomod/info.xml export-subst
