@@ -100,6 +100,10 @@ EndEvent
 
 Function CompletePreWarSequence()
 	Game.FadeOutGame(true, true, 0.0, 1.0, true)
+	; Stage 400 is when house door opens. Can't be skipped because it runs important code.
+	if (!MQ101.IsStageDone(400) && MQ101.GetStage() < 400)
+		MQ101.SetStage(400)
+	endif
 	; Stage 900 is when Player is teleported into post-war cryopod.
 	MQ101.SetStage(900)
 	CompleteMiscPreWarQuests()
