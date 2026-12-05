@@ -9,6 +9,9 @@ VirtualMachineAdapter:
       Object: 000000:SimpleFastStart.esp
       Alias: 1
     - MutagenObjectType: ScriptObjectProperty
+      Name: CSMQ101PlayerHouseInt
+      Object: 131B8D:Fallout4.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: MQ101
       Object: 01ED86:Fallout4.esm
     - MutagenObjectType: ScriptObjectProperty
