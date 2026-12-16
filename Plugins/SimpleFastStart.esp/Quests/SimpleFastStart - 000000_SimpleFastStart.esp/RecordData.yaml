@@ -29,6 +29,12 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: SkipPrompt
       Object: 000001:SimpleFastStart.esp
+    - MutagenObjectType: ScriptIntListProperty
+      Name: StagesToSet
+      Data:
+      - 400
+      - 405
+      - 900
   Versioning:
   - Break0
   ExtraBindDataVersion: 0

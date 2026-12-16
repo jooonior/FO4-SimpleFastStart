@@ -1,5 +1,7 @@
 ScriptName SimpleFastStart extends Quest
 
+int[] Property StagesToSet auto const mandatory
+
 Quest Property MQ101 auto const mandatory
 Quest Property MQ101PlayerComments auto const mandatory
 Quest Property MQ101Radio auto const mandatory
@@ -100,19 +102,22 @@ EndEvent
 
 Function CompletePreWarSequence()
 	Game.FadeOutGame(true, true, 0.0, 1.0, true)
-	; Stage 400 is when house door opens. Can't be skipped because it runs important code.
-	TrySetMQ101Stage(400)
-	; Stage 405 disables sound category for pre-war house interior.
-	TrySetMQ101Stage(405)
-	; Stage 900 is when Player is teleported into post-war cryopod.
-	MQ101.SetStage(900)
+	SetMQ101Stages(StagesToSet)
 	CompleteMiscPreWarQuests()
 EndFunction
 
-Function TrySetMQ101Stage(int aiStage)
-	if (!MQ101.IsStageDone(aiStage) && MQ101.GetStage() < aiStage)
-		MQ101.SetStage(aiStage)
-	endif
+Function SetMQ101Stages(int[] aiStages)
+	int i = 0
+	while (i < aiStages.Length)
+		int stage = aiStages[i]
+		if (MQ101.GetStage() < stage && !MQ101.IsStageDone(stage))
+			; Works because `SetStage` waits for attached fragments to finish.
+			if (!MQ101.SetStage(stage))
+				Debug.TraceAndBox("Can't set MQ101 stage to " + stage, 2)
+			endif
+		endif
+		i += 1
+	endwhile
 EndFunction
 
 Function CompleteMiscPreWarQuests()
