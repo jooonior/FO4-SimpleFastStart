@@ -32,6 +32,7 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptIntListProperty
       Name: StagesToSet
       Data:
+      - 63
       - 400
       - 405
       - 900
