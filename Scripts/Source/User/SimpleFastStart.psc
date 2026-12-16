@@ -102,8 +102,24 @@ EndEvent
 
 Function CompletePreWarSequence()
 	Game.FadeOutGame(true, true, 0.0, 1.0, true)
+	; Using insert sort because it's fast on already sorted arrays.
+	InsertSort(StagesToSet)
 	SetMQ101Stages(StagesToSet)
 	CompleteMiscPreWarQuests()
+EndFunction
+
+Function InsertSort(int[] A)
+	int i = 1
+	while (i < A.Length)
+		int x = A[i]
+		int j = i
+		while (j > 0 && A[j-1] > x)
+			A[j] = A[j-1]
+			j -= 1
+		endwhile
+		A[j] = x
+		i += 1
+	endwhile
 EndFunction
 
 Function SetMQ101Stages(int[] aiStages)
