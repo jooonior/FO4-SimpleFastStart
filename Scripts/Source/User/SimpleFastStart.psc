@@ -6,7 +6,6 @@ Quest Property MQ101Radio auto const mandatory
 Quest Property MQ101SanctuaryHills auto const mandatory
 Quest Property MQ101TVStation auto const mandatory
 Quest Property MQ101Vault111 auto const mandatory
-SoundCategorySnapshot Property CSMQ101PlayerHouseInt auto const mandatory
 
 ReferenceAlias Property CoffeeCup auto const mandatory
 Message Property SkipPrompt auto const mandatory
@@ -102,14 +101,18 @@ EndEvent
 Function CompletePreWarSequence()
 	Game.FadeOutGame(true, true, 0.0, 1.0, true)
 	; Stage 400 is when house door opens. Can't be skipped because it runs important code.
-	if (!MQ101.IsStageDone(400) && MQ101.GetStage() < 400)
-		MQ101.SetStage(400)
-	endif
-	; Disable sound category for pre-war house interior.
-	CSMQ101PlayerHouseInt.Remove()
+	TrySetMQ101Stage(400)
+	; Stage 405 disables sound category for pre-war house interior.
+	TrySetMQ101Stage(405)
 	; Stage 900 is when Player is teleported into post-war cryopod.
 	MQ101.SetStage(900)
 	CompleteMiscPreWarQuests()
+EndFunction
+
+Function TrySetMQ101Stage(int aiStage)
+	if (!MQ101.IsStageDone(aiStage) && MQ101.GetStage() < aiStage)
+		MQ101.SetStage(aiStage)
+	endif
 EndFunction
 
 Function CompleteMiscPreWarQuests()
