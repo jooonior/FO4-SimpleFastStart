@@ -59,8 +59,8 @@ and activate fast start manually later.
 Choose that if another mod requires you do something in pre-war Sanctuary.
 
 > [!TIP]
-> If you have [MCM], this popup can be skipped by choosing a mode there.
-> The MCM option is shared between characters, so you only have to set it once.
+> If you have [MCM], you can skip this popup by choosing fast start mode there.
+> This MCM choice is shared between characters, so you only have to set it once.
 
 [MCM]: https://www.nexusmods.com/fallout4/mods/21497
 
