@@ -103,8 +103,8 @@ having skipped the rest of pre-war Sanctuary, pre-war Vault 111, and the Kellog 
 
 ## Compatibility
 
-This mod doesn't edit any vanilla forms and depends only on the MQ101 (pre-war intro)
-quest stages 30 (you first walk into the kitchen) and 900 (you get out of the cryopod).
+This mod doesn't edit any vanilla forms and depends only on a few specific stages
+of the MQ101 (pre-war intro) quest.
 It should be compatible with everything, except for mods that also hijack this quest
 (other fast start mods). Edits to pre-war Sanctuary or Vault 111 shouldn't break it.
 The **Later** choice won't appear if another mod removes the coffee cup
@@ -148,3 +148,18 @@ Prefer mine unless you actually want the "unrelated things".
 - prone to conflicts with other mods because it reimplements parts of MQ101
 
 Superseded by mine or [MS Fast Start](#ms-fast-start---skip-sanctuary-prologue).
+
+## Technical explanation
+
+Certain MQ101 stages run important code without which things just won't work.
+Rather than to skip these stages, this mod fast-tracks through them,
+only waiting for their code to finish before advancing to the next one.
+These stages are controlled by the [`StagesToSet`] property, which by default lists:
+
+- 63: Stops Codsworth's "good morning" scene.
+  Avoids his voice line being cut off as screen fades to black.
+- 400: House door opens and game systems are enabled.
+- 405: Disables pre-war interior sound category.
+- 900: Moves the Player into post-war cryopod and starts post-war quests.
+
+[`StagesToSet`]: ./Scripts/Source/User/SimpleFastStart.psc
