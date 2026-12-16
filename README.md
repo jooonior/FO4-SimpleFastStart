@@ -83,6 +83,11 @@ This appears only if you chose **Later** in [step 4](#4-choose-fast-start-mode).
 
 ### 6. Choose your name and SPECIAL
 
+> [!TIP]
+> Use [Default Player Name] if you don't want to type the name every time.
+
+[Default Player Name]: https://www.nexusmods.com/fallout4/mods/112255
+
 </td>
 <td><img src="docs/special.png"></td>
 </tr>
