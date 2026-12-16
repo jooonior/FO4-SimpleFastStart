@@ -1,6 +1,7 @@
 ScriptName SimpleFastStart extends Quest
 
-int[] Property StagesToSet auto const mandatory
+int[] Property StagesToSet auto mandatory
+{MQ101 stages to set during fast start. Order doesn't matter, lower stages are always set before higher ones.}
 
 Quest Property MQ101 auto const mandatory
 Quest Property MQ101PlayerComments auto const mandatory
